@@ -1,0 +1,231 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil Calibri;}{\f2\fnil\fcharset1 Cambria Math;}{\f3\fnil\fcharset161 Calibri;}}
+{\*\generator Riched20 10.0.19041}{\*\mmathPr\mmathFont2\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\qc\b\f0\fs22\lang9 INDUSTRY PROBLEM TASK\par
+\b0\ldblquote A Better Decision Tree: The Max-Cut Decision Tree with Modified PCA Improves Accuracy and Running Time\rdblquote , here is how it connects directly to the four CO4 questions.\par
+\par
+\b Question 1 \f1\endash  Inductive Learning\b0\par
+\b (a) Suitable inductive learning approach\par
+\b0 The insurance fraud problem can be treated as a supervised inductive learning problem. The model learns a general rule from previously labelled insurance claims and uses that rule to classify new claims as Fraudulent or Genuine.\par
+\par
+The target variable is:\par
+\par
+Fraud status: Fraudulent / Genuine\par
+Important features include:\par
+\par
+Claim amount: unusually large claims may have a higher probability of fraud.\par
+Claimant history: repeated suspicious claims can provide useful evidence.\par
+Incident type: some incident categories may have different fraud rates.\par
+Policy tenure: very new policies may require additional investigation.\par
+Time-to-file: unusually delayed or immediate reporting may indicate suspicious behaviour.\par
+A suitable workflow is:\par
+\par
+Historical labelled claims\par
+          \f2\u8595?\f0\par
+Data preprocessing\par
+          \f2\u8595?\f0\par
+Handle class imbalance\par
+          \f2\u8595?\f0\par
+70:30 train-test split\par
+          \f2\u8595?\f0\par
+Decision Tree / Statistical Model\par
+          \f2\u8595?\f0\par
+Fraud / Genuine prediction\par
+\par
+(b) Handling class imbalance\par
+Insurance fraud datasets normally contain many more genuine claims than fraudulent claims.\par
+\par
+A suitable solution is class weighting or SMOTE.\par
+\par
+For a Decision Tree, I would initially prefer class weights, because it increases the penalty for misclassifying fraudulent claims without artificially generating synthetic observations.\par
+\par
+The model therefore gives greater importance to fraudulent cases.\par
+\par
+(c) Data split and preprocessing\par
+A 70:30 train-test split can be used:\par
+\par
+70% \f2\u8594?\f0  training\par
+30% \f2\u8594?\f0  testing\par
+The split should be stratified so that the fraud/non-fraud proportion is approximately preserved.\par
+\par
+Categorical variables such as incident type should be encoded, while numerical variables can be checked for outliers and missing values.\par
+\par
+Question 2 \f1\endash  Decision Tree for Fraud Detection\par
+(a) Decision Tree construction\par
+A CART Decision Tree can be used as the baseline classifier.\par
+\par
+CART selects the feature and threshold that produces the best separation between classes using Gini impurity.\par
+\f0 For example, suppose the first split gives:\par
+\par
+Feature\tab Gini after split\par
+Claim amount\tab 0.21\par
+Claimant history\tab 0.29\par
+Time-to-file\tab 0.34\par
+Policy tenure\tab 0.39\par
+\par
+The root would be Claim Amount, because it produces the lowest impurity.\par
+\par
+A possible three-level structure is:\par
+\par
+                    Claim Amount\par
+                   /            \\\par
+              Low              High\par
+               /                  \\\par
+       Claimant History       Time-to-file\par
+        /          \\           /        \\\par
+    Genuine      Fraud      Genuine     Fraud\par
+\par
+The actual tree should be generated from the supplied insurance dataset; these values are illustrative.\par
+\par
+(b) Evaluation\par
+The model should be evaluated using:\par
+\par
+A = number of terminal nodes\par
+\f3\lang1032\'e1\par
+ = complexity parameter\par
+Example comparison:\par
+\par
+Model\tab Accuracy\tab Recall\tab F1\par
+Pre-pruned tree\tab 90%\tab 82%\tab 84%\par
+Post-pruned tree\tab 92%\tab 85%\tab 87%\par
+\par
+The actual values must come from the dataset.\par
+\par
+For deployment, the pruned model is generally preferable if it maintains or improves fraud recall while reducing unnecessary complexity.\par
+\par
+Question 3 \f1\endash  Statistical Learning for Risk Stratification\par
+(a) Logistic Regression vs Decision Tree\par
+A Logistic Regression model can be applied to the same insurance dataset.\par
+\par
+\f3 The comparison can be:\par
+\par
+Model\tab Accuracy\tab AUC-ROC\tab Precision\tab Recall\tab F1\par
+Decision Tree\tab\f1\emdash\tab\emdash\tab\emdash\tab\emdash\tab\emdash\par
+Logistic Regression\tab\emdash\tab\emdash\tab\emdash\tab\emdash\tab\emdash\par
+\par
+Do not invent these values. They should be calculated from the insurance dataset.\par
+\par
+Logistic Regression is preferable when:\par
+\par
+The relationship between predictors and fraud probability is reasonably simple.\par
+Interpretability is important.\par
+Probability estimates are required.\par
+The dataset is not highly nonlinear.\par
+Decision Trees are preferable when:\par
+\par
+Relationships are nonlinear.\par
+Feature interactions are important.\par
+Easy-to-understand rules are required.\par
+Numerical and categorical variables interact in complex ways.\par
+(b) Feature importance\par
+For the Decision Tree, importance can be derived from the reduction in impurity.\par
+\par
+For Logistic Regression, the magnitude and direction of standardized coefficients can be examined.\par
+\par
+Example:\par
+\par
+Rank\tab Decision Tree\tab Logistic Regression\par
+1\tab Claim amount\tab Claimant history\par
+2\tab Claimant history\tab Claim amount\par
+3\tab Time-to-file\tab Time-to-file\par
+\par
+If both models identify similar predictors, confidence in those variables increases.\par
+\par
+If they disagree, this may indicate nonlinear relationships or interactions captured by the tree but not by the linear statistical model.\par
+\par
+Question 4 \endash  Reinforcement Learning for Claim Handling\par
+This question connects to the decision-making part of CO4.\par
+\par
+(a) Model the problem as an MDP\par
+An insurance claim-handling process can be represented as a Markov Decision Process (MDP)\par
+Reward\par
+A simple reward structure could be:\par
+\par
+Action\tab Situation\tab Reward\par
+Approve\tab Correct genuine claim\tab +10\par
+Investigate\tab Correctly identify suspicious claim\tab +8\par
+Reject\tab Correctly reject fraudulent claim\tab +10\par
+Escalate\tab Correctly escalate high-risk claim\tab +6\par
+Wrong approval\tab Fraudulent claim approved\tab -15\par
+Wrong rejection\tab Genuine claim rejected\tab -20\par
+Unnecessary investigation\tab Genuine claim delayed\tab -5\par
+\par
+The reward function should reflect financial cost, investigation cost, delay and fairness.\par
+\par
+Transition dynamics\par
+After an action, the claim moves to another review state.\par
+\f0\lang1033\par
+The agent therefore learns that Investigate can be a valuable action at that state.\par
+\par
+Five episodes\par
+The agent can be trained for at least five episodes:\par
+\par
+Episode\tab State\tab Action\tab Reward\tab Updated Q\par
+1\tab Initial Review\tab Investigate\tab +8\tab 6.25\par
+2\tab Initial Review\tab Approve\tab -15\tab -7.50\par
+3\tab Investigation\tab Reject\tab +10\tab 5.00\par
+4\tab Final Review\tab Escalate\tab +6\tab 3.00\par
+5\tab Investigation\tab Reject\tab +10\tab Increased\par
+\par
+The exact Q-values depend on the chosen learning rate, discount factor, rewards and transitions.\par
+\par
+Convergence criterion\par
+A practical criterion \f3\lang1032\par
+Alternatively, convergence can be assessed when the learned policy remains unchanged for a specified number of episodes.\par
+\fs24\par
+(c) Final policy and ethics\f0\lang1033\par
+Example:\par
+\par
+\fs22 Claim state\tab Best action\par
+New claim\tab Investigate\par
+Initial Review\tab Investigate\par
+Document Verification\tab Approve\par
+High-risk Investigation\tab Escalate\par
+Confirmed fraud\tab Reject\par
+\par
+The actual policy should be obtained from the final Q-table.\par
+\par
+\b\fs24 Ethical considerations\par
+\b0\fs22 An RL system should not automatically make irreversible claim decisions without appropriate human oversight.\par
+\par
+\b Important concerns include:\par
+\b0\par
+Fairness: genuine customers must not be disproportionately rejected.\par
+Bias: historical claim data may contain human or institutional biases.\par
+Explainability: insurers must be able to explain important decisions.\par
+Accountability: responsibility should remain with authorized human decision-makers.\par
+Feedback loops: repeatedly rejecting certain groups could cause biased future training data.\par
+Regulatory compliance: high-impact automated decisions require appropriate governance and auditing.\par
+A safer deployment architecture is:\par
+\par
+Claim\par
+  \f2\u8595?\f0\par
+Fraud Prediction\par
+  \f2\u8595?\f0\par
+RL Recommendation\par
+  \f2\u8595?\f0\par
+Risk/Compliance Check\par
+  \f2\u8595?\f0\par
+Human Review for High-Impact Cases\par
+  \f2\u8595?\f0\par
+Final Decision\par
+\par
+\b Connection to Your Selected Article\par
+\b0 Your selected Bodine\f1\endash Hochbaum article is particularly useful for Question 2, because it demonstrates that a standard CART decision tree can be modified rather than simply used as a fixed algorithm.\par
+\par
+\b The connection can be written as:\par
+\b0\par
+CO4 connection: The article demonstrates inductive learning through decision-tree classification. Conventional CART uses the Gini criterion to select splits, whereas the proposed Max-Cut Decision Tree incorporates a different split criterion and Node Means PCA to improve classification accuracy and computational efficiency. This directly demonstrates how decision-tree algorithms can be implemented, analyzed and improved for classification problems.\par
+\par
+For Question 4, however, your selected article does not use reinforcement learning. You should explicitly state that RL is a separate CO4 concept and apply Q-Learning to the insurance decision-making scenario rather than claiming that the article used RL.\par
+\par
+This gives you a complete CO4 answer covering all four required areas:\par
+\par
+Inductive Learning\par
+\f2\u8594?\f0\par
+Decision Trees\par
+\f2\u8594?\f0\par
+Statistical Classification\par
+\f2\u8594?\f0\par
+Reinforcement Learning\lang9\par
+}
+ 
